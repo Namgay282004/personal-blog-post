@@ -3,6 +3,8 @@ import { formatDate } from '@/lib/utils';
 import AdminDeleteCommentButton from '@/components/admin/AdminDeleteCommentButton';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = { title: 'Manage Comments' };
 
 export default async function AdminCommentsPage() {

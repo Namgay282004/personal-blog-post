@@ -6,6 +6,7 @@ import PublishToggle from '@/components/admin/PublishToggle';
 import type { Metadata } from 'next';
 import type { Post } from '@/types';
 
+export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Manage Posts' };
 
 export default async function AdminPostsPage() {
