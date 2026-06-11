@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { ImagePlus, X, Image } from 'lucide-react';
+import { ImagePlus, X, Image as ImageIcon } from 'lucide-react';
 import type { Post } from '@/types';
 
 const MDEditor = dynamic(() => import('@uiw/react-md-editor'), { ssr: false });
@@ -226,7 +226,7 @@ export default function PostEditor({ initialData }: Props) {
             disabled={insertingImg}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-dashed border-slate-300 dark:border-slate-600 rounded-lg text-slate-500 hover:border-amber-400 hover:text-amber-600 transition-colors disabled:opacity-50"
           >
-            <Image size={13} />
+            <ImageIcon size={13} />
             {insertingImg ? 'Uploading…' : 'Insert image'}
           </button>
           <input

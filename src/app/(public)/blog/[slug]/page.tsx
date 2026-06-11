@@ -14,11 +14,11 @@ type Props = { params: { slug: string } };
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const supabase = createSupabaseClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    { auth: { persistSession: false } }
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return [];
+
+  const supabase = createSupabaseClient(url, key, { auth: { persistSession: false } });
   const { data } = await supabase
     .from('posts')
     .select('slug')
