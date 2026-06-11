@@ -53,18 +53,20 @@ export default function PixelTrail({
     const draw = (now: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      for (const [key, px] of pixelsRef.current) {
+      const toDelete: string[] = [];
+      pixelsRef.current.forEach((px, key) => {
         const age = now - px.timestamp;
         if (age > maxAge) {
-          pixelsRef.current.delete(key);
-          continue;
+          toDelete.push(key);
+          return;
         }
         const t = 1 - age / maxAge;
         const alpha = t * t * 0.55;
         ctx.globalAlpha = alpha;
         ctx.fillStyle = color;
         ctx.fillRect(px.x + 1, px.y + 1, gridSize - 2, gridSize - 2);
-      }
+      });
+      toDelete.forEach((key) => pixelsRef.current.delete(key));
 
       ctx.globalAlpha = 1;
       animId = requestAnimationFrame(draw);
